@@ -6,8 +6,12 @@ import fr.sejourfacile.dao.DossierDAO;
 import fr.sejourfacile.dao.NotificationDAO;
 import fr.sejourfacile.model.*;
 import fr.sejourfacile.util.BoutonCloche;
+import fr.sejourfacile.util.CardPanel;
 import fr.sejourfacile.util.DonutChartPanel;
 import fr.sejourfacile.util.FileManager;
+import fr.sejourfacile.util.SearchFieldModern;
+import fr.sejourfacile.util.StatusBadge;
+import fr.sejourfacile.util.ToastManager;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -39,7 +43,7 @@ public class FenetreAgent extends JFrame {
     private int idEtudiantSelectionne = -1;
 
     // Recherche et filtre
-    private JTextField txtRecherche;
+    private SearchFieldModern txtRecherche;
     private JComboBox<String> comboFiltreStatut;
 
     // Vue Base de Données
@@ -191,9 +195,8 @@ public class FenetreAgent extends JFrame {
         JPanel panelFiltres = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         panelFiltres.setOpaque(false);
 
-        txtRecherche = new JTextField(15);
-        txtRecherche.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "🔍 Rechercher...");
-        txtRecherche.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
+        txtRecherche = new SearchFieldModern("Recherche par nom ou AGDREF...");
+        txtRecherche.setPreferredSize(new Dimension(200, 34));
         panelFiltres.add(txtRecherche);
 
         comboFiltreStatut = new JComboBox<>(new String[]{"TOUS", "EN_ATTENTE", "VALIDE", "REJETE", "PIECE_MANQUANTE"});
@@ -370,23 +373,34 @@ public class FenetreAgent extends JFrame {
     }
 
     private JPanel creerCarteApple(String titre, JLabel labelVal, Color accent) {
-        JPanel carte = new JPanel(new BorderLayout(5, 5));
-        carte.setBackground(Color.WHITE);
-        carte.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(226, 232, 240), 1),
-                new EmptyBorder(12, 16, 12, 16)
-        ));
-        carte.putClientProperty(FlatClientProperties.STYLE, "arc: 16");
+        CardPanel carte = new CardPanel(20, true);
+        carte.setLayout(new BorderLayout(8, 8));
+        carte.setBorder(new EmptyBorder(14, 18, 14, 18));
+
+        JPanel headerPnl = new JPanel(new BorderLayout());
+        headerPnl.setOpaque(false);
 
         JLabel lbl = new JLabel(titre);
         lbl.setFont(new Font("Segoe UI", Font.BOLD, 11));
         lbl.setForeground(new Color(100, 116, 139));
+        headerPnl.add(lbl, BorderLayout.WEST);
 
-        labelVal.setFont(new Font("Segoe UI", Font.BOLD, 26));
-        labelVal.setForeground(accent);
+        // Petit point d'accentuation
+        JLabel dot = new JLabel("●");
+        dot.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+        dot.setForeground(accent);
+        headerPnl.add(dot, BorderLayout.EAST);
 
-        carte.add(lbl, BorderLayout.NORTH);
+        labelVal.setFont(new Font("Segoe UI", Font.BOLD, 28));
+        labelVal.setForeground(new Color(15, 23, 42));
+
+        JLabel sousTitre = new JLabel("Dossiers enregistrés");
+        sousTitre.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        sousTitre.setForeground(accent);
+
+        carte.add(headerPnl, BorderLayout.NORTH);
         carte.add(labelVal, BorderLayout.CENTER);
+        carte.add(sousTitre, BorderLayout.SOUTH);
         return carte;
     }
 
@@ -526,7 +540,7 @@ public class FenetreAgent extends JFrame {
                 NotificationDAO.envoyer(idEtudiantSelectionne, "Votre dossier #" + idDossierSelectionne + " est désormais : " + statut + " (" + motif + ")");
             }
 
-            JOptionPane.showMessageDialog(this, "Dossier #" + idDossierSelectionne + " mis à jour !");
+            ToastManager.showToast(this, ToastManager.TypeToast.SUCCES, "Dossier mis à jour", "Dossier #" + idDossierSelectionne + " passé au statut " + statut, 3500);
             chargerDossiersDepuisBD();
         }
     }

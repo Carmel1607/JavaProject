@@ -5,6 +5,8 @@ import fr.sejourfacile.dao.UtilisateurDAO;
 import fr.sejourfacile.model.AgentAdministratif;
 import fr.sejourfacile.model.Etudiant;
 import fr.sejourfacile.model.Utilisateur;
+import fr.sejourfacile.util.AnimationEngine;
+import fr.sejourfacile.util.ToastManager;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -242,16 +244,29 @@ public class FenetreConnexion extends JFrame {
             // Connexion
             String email = txtEmail.getText().trim();
             String mdp = new String(txtMdp.getPassword());
+
+            if (email.isEmpty() || mdp.isEmpty()) {
+                AnimationEngine.shakeComponent(panelDroite);
+                ToastManager.showToast(this, ToastManager.TypeToast.ATTENTION, "Veuillez saisir votre email et mot de passe.");
+                return;
+            }
+
             Utilisateur user = utilisateurDAO.authentifier(email, mdp);
             if (user != null) {
-                dispose();
-                if (user instanceof Etudiant) {
-                    new FenetreEtudiant((Etudiant) user).setVisible(true);
-                } else if (user instanceof AgentAdministratif) {
-                    new FenetreAgent((AgentAdministratif) user).setVisible(true);
-                }
+                ToastManager.showToast(this, ToastManager.TypeToast.SUCCES, "Bienvenue " + user.getNom() + " !");
+                Timer t = new Timer(500, ev -> {
+                    dispose();
+                    if (user instanceof Etudiant) {
+                        new FenetreEtudiant((Etudiant) user).setVisible(true);
+                    } else if (user instanceof AgentAdministratif) {
+                        new FenetreAgent((AgentAdministratif) user).setVisible(true);
+                    }
+                });
+                t.setRepeats(false);
+                t.start();
             } else {
-                JOptionPane.showMessageDialog(this, "Identifiants invalides. Veuillez réessayer.", "Échec", JOptionPane.ERROR_MESSAGE);
+                AnimationEngine.shakeComponent(txtMdp);
+                ToastManager.showToast(this, ToastManager.TypeToast.ERREUR, "Identifiants invalides", "Email ou mot de passe incorrect.", 3500);
             }
         } else {
             // Inscription
@@ -260,12 +275,14 @@ public class FenetreConnexion extends JFrame {
             String mdp = new String(txtMdp.getPassword());
 
             if (nom.isEmpty() || email.isEmpty() || mdp.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Veuillez remplir tous les champs obligatoires.", "Attention", JOptionPane.WARNING_MESSAGE);
+                AnimationEngine.shakeComponent(panelDroite);
+                ToastManager.showToast(this, ToastManager.TypeToast.ATTENTION, "Champs incomplets", "Veuillez remplir tous les champs obligatoires.", 3000);
                 return;
             }
 
             if (utilisateurDAO.emailExiste(email)) {
-                JOptionPane.showMessageDialog(this, "Cet email est déjà enregistré.", "Erreur", JOptionPane.ERROR_MESSAGE);
+                AnimationEngine.shakeComponent(txtEmail);
+                ToastManager.showToast(this, ToastManager.TypeToast.ERREUR, "Compte existant", "Cet email est déjà associé à un compte.", 3500);
                 return;
             }
 
@@ -277,10 +294,10 @@ public class FenetreConnexion extends JFrame {
             }
 
             if (succes) {
-                JOptionPane.showMessageDialog(this, "Compte créé avec succès ! Vous pouvez maintenant vous connecter.", "Félicitations", JOptionPane.INFORMATION_MESSAGE);
+                ToastManager.showToast(this, ToastManager.TypeToast.SUCCES, "Compte créé !", "Votre compte a été enregistré. Connectez-vous.", 3000);
                 basculerMode();
             } else {
-                JOptionPane.showMessageDialog(this, "Erreur lors de la création du compte.", "Erreur", JOptionPane.ERROR_MESSAGE);
+                ToastManager.showToast(this, ToastManager.TypeToast.ERREUR, "Erreur base de données", "Impossible d'enregistrer le profil.", 3500);
             }
         }
     }

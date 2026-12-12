@@ -132,7 +132,7 @@ public class BoutonCloche extends JButton {
         footer.setOpaque(false);
         footer.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(241, 245, 249)));
 
-        JButton btnFermer = new JButton("Fermer les notifications");
+        JButton btnFermer = new JButton("View all notifications");
         btnFermer.setFont(new Font("Segoe UI", Font.BOLD, 13));
         btnFermer.setForeground(INDIGO_TEXT);
         btnFermer.setContentAreaFilled(false);

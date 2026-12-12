@@ -5,7 +5,9 @@ import fr.sejourfacile.dao.DossierDAO;
 import fr.sejourfacile.dao.NotificationDAO;
 import fr.sejourfacile.model.*;
 import fr.sejourfacile.util.BoutonCloche;
+import fr.sejourfacile.util.CardPanel;
 import fr.sejourfacile.util.FileManager;
+import fr.sejourfacile.util.ToastManager;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -310,16 +312,12 @@ public class FenetreEtudiant extends JFrame {
                 if (ok) {
                     NotificationDAO.envoyer(1, "L'étudiant " + etudiant.getNomComplet() + " a régularisé le dossier #" + idDossierSelectionne);
 
-                    JOptionPane.showMessageDialog(this,
-                            "Votre pièce justificative (" + fichier.getName() + ") a été transmise avec succès !\n" +
-                            "Votre dossier repasse en cours d'instruction auprès de l'agent.",
-                            "Dossier Régularisé", JOptionPane.INFORMATION_MESSAGE);
-
+                    ToastManager.showToast(this, ToastManager.TypeToast.SUCCES, "Dossier Régularisé", "Votre justificatif (" + fichier.getName() + ") a été transmis avec succès !", 4000);
                     panelAlerteManquante.setVisible(false);
                     rafraichirSuivi();
                 }
             } catch (Exception ex) {
-                JOptionPane.showMessageDialog(this, "Erreur : " + ex.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
+                ToastManager.showToast(this, ToastManager.TypeToast.ERREUR, "Erreur de transmission", ex.getMessage(), 3500);
             }
         }
     }
@@ -514,7 +512,7 @@ public class FenetreEtudiant extends JFrame {
 
             NotificationDAO.envoyer(1, "Nouveau dossier #" + idDossier + " soumis par " + etudiant.getNomComplet());
 
-            JOptionPane.showMessageDialog(this, "Demande transmise avec succès ! Référence : #" + idDossier);
+            ToastManager.showToast(this, ToastManager.TypeToast.SUCCES, "Demande transmise !", "Référence enregistrée : #" + idDossier, 4000);
 
             fichiersSelectionnes.clear();
             modelDocs.clear();
@@ -522,7 +520,7 @@ public class FenetreEtudiant extends JFrame {
             cardLayout.show(panelContenu, "SUIVI");
 
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur : " + ex.getMessage());
+            ToastManager.showToast(this, ToastManager.TypeToast.ERREUR, "Erreur de dépôt", ex.getMessage(), 3500);
         }
     }
 }
