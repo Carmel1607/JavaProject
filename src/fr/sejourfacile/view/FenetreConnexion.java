@@ -221,10 +221,10 @@ public class FenetreConnexion extends JFrame {
             // Raccourcis démo pour test rapide
             JPanel pDemo = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 0));
             pDemo.setOpaque(false);
-            JButton b1 = new JButton("⚡ Étudiant Démo");
+            JButton b1 = new JButton("Étudiant Démo");
             b1.setFont(new Font("Segoe UI", Font.PLAIN, 11));
             b1.addActionListener(ev -> { txtEmail.setText("amadou@etudiant.fr"); txtMdp.setText("etu123"); });
-            JButton b2 = new JButton("⚡ Agent Démo");
+            JButton b2 = new JButton("Agent Démo");
             b2.setFont(new Font("Segoe UI", Font.PLAIN, 11));
             b2.addActionListener(ev -> { txtEmail.setText("agent@gouv.fr"); txtMdp.setText("admin123"); });
             pDemo.add(b1);
