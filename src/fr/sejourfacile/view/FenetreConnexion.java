@@ -110,19 +110,19 @@ public class FenetreConnexion extends JFrame {
         comboRole.addActionListener(e -> adapterChampsRole());
 
         txtNom = new JTextField();
-        styliserInput(txtNom, "👤  Nom & Prénom");
+        styliserInput(txtNom, "Nom & Prénom");
 
         txtEmail = new JTextField();
-        styliserInput(txtEmail, "✉️  Email");
+        styliserInput(txtEmail, " Email");
 
         txtMdp = new JPasswordField();
-        styliserInput(txtMdp, "🔒  Mot de passe");
+        styliserInput(txtMdp, "Mot de passe");
 
         txtExtra1 = new JTextField();
-        styliserInput(txtExtra1, "🆔  N° AGDREF (Étranger)");
+        styliserInput(txtExtra1, " N° AGDREF (Étranger)");
 
         txtExtra2 = new JTextField();
-        styliserInput(txtExtra2, "🎓  Établissement / Université");
+        styliserInput(txtExtra2, " Établissement / Université");
 
         // Bouton Pilule Plein (SIGN UP de votre image)
         btnSoumettre = new JButton("SIGN UP");
@@ -157,11 +157,11 @@ public class FenetreConnexion extends JFrame {
 
     private void adapterChampsRole() {
         if (comboRole.getSelectedIndex() == 0) {
-            txtExtra1.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "🆔  N° AGDREF (Étranger)");
-            txtExtra2.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "🎓  Établissement / Université");
+            txtExtra1.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "N° AGDREF (Étranger)");
+            txtExtra2.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, " Établissement / Université");
         } else {
-            txtExtra1.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "🆔  Matricule Agent");
-            txtExtra2.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "🏛️  Service / Préfecture");
+            txtExtra1.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, " Matricule Agent");
+            txtExtra2.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, " Service / Préfecture");
         }
         panelDroite.revalidate();
         panelDroite.repaint();
